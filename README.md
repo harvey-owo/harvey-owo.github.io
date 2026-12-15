@@ -1,6 +1,6 @@
 # Harvey's Website Portfolio
 
-Started: October 25, 2026. Latest update: October 26, 2026. Done during 1st year for AP 1 Course.
+Started: October 25, 2026. Latest update: December 16, 2026. Done during 1st year for AP 1 Course.
 
 ## Repository information
 
