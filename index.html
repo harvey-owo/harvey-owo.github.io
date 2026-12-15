@@ -1141,7 +1141,7 @@
               <div class="project-thumb-wrap">
                 <img
                   class="project-thumb previewable-img"
-                  src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/Screenshot%202026-12-15%20225803.png"
+                  src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/Screenshot%20(1237).png"
                   alt="Project Guuji Preview 1"
                 />
               </div>
@@ -1262,7 +1262,7 @@
 
         <div class="shrine-panel gallery-item">
           <div class="gallery-img-box">
-            <img class="gallery-img previewable-img" src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/Screenshot%202026-12-15%20225803.png" alt="Project Guuji pre-alpha preview 1" />
+            <img class="gallery-img previewable-img" src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/Screenshot%20(1237).png" alt="Project Guuji pre-alpha preview 1" />
           </div>
           <div class="gallery-caption-box">
             <div class="gallery-item-title">Project Guuji pre-alpha preview</div>
@@ -1518,7 +1518,7 @@
         const title = trigger.getAttribute('data-title') || 'PDF Preview';
         pdfTitle.textContent = title;
         pdfExternalLink.href = pdfUrl;
-        pdfFrame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfUrl)}`;
+        pdfFrame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfUrl)}`; // deprecated smh idk the workaround
         pdfModal.classList.add('active');
         pdfModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
