@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Santos, Harvey Kent I. --- Portfolio</title>
+  <title>Santos, Harvey Kent I.. --- Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
     :root[data-theme="dark"] {
       --bg-midnight: #090b16;
       --bg-surface: #0f1326;
@@ -66,7 +67,7 @@
     body {
       background-color: var(--bg-midnight);
       color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       min-height: 100vh;
       line-height: 1.65;
       overflow-x: hidden;
@@ -128,6 +129,10 @@
       color: #b5aeca;
     }
 
+    .gatekeeper-scroll-area a {
+      color: var(--sakura-pink);
+    }
+
     .gatekeeper-scroll-area::-webkit-scrollbar {
       width: 4px;
     }
@@ -152,7 +157,7 @@
     .btn-enter {
       background: var(--shrine-crimson);
       color: #fff;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.82rem;
       font-weight: 600;
       padding: 0.65rem 1.4rem;
@@ -203,7 +208,7 @@
 
     .nav-brand {
       display: flex;
-      align-items: right;
+      align-items: center;
       gap: 0.6rem;
       text-decoration: none;
       color: var(--text-main);
@@ -238,7 +243,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       padding: 0.35rem 0.8rem;
       border-radius: 4px;
@@ -295,34 +300,39 @@
     .bento-overview {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
-      grid-template-rows: 230px 230px;
+      grid-template-rows: minmax(220px, auto) minmax(220px, auto);
       gap: 1.25rem;
       margin-bottom: 4.5rem;
     }
 
-	.bento-portrait {
-	  grid-row: span 2;
-	  display: flex;
-	  flex-direction: column;
-	  align-items: center;
-	  text-align: center;
-	  padding: 2.2rem;
-	  gap: 1.5rem;
-	}
+    .bento-portrait {
+      grid-row: span 2;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.2rem;
+      gap: 1.5rem;
+    }
 
-	.portrait-img {
-	  width: 200px;
-	  height: 200px;
-	  aspect-ratio: 1 / 1;
-	  object-fit: cover;
-	  border-radius: 12px;
-	}
+    .portrait-img {
+      width: 200px;
+      height: 200px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      position: relative;
+      z-index: 3;
+    }
 
     .portrait-gradient {
-		  position: absolute;
-		  inset: 0;
-		  background: linear-gradient(180deg, rgba(9,11,22,0.1) 0%, rgba(9,11,22,0.7) 60%, rgba(9,11,22,0.96) 100%);
-		  z-index: 2;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9,11,22,0.1) 0%, rgba(9,11,22,0.7) 60%, rgba(9,11,22,0.96) 100%);
+      z-index: 2;
     }
 
     :root[data-theme="light"] .portrait-gradient {
@@ -382,12 +392,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-	
-    .bento-body {
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--text-body);
+      gap: 0.85rem;
     }
 
     .social-matrix {
@@ -442,6 +447,13 @@
       min-height: 220px;
     }
 
+    .philosophy-panel.centered-fifth {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 560px;
+      justify-self: center;
+    }
+
     .philosophy-title {
       font-size: 1.05rem;
       font-weight: 700;
@@ -453,6 +465,41 @@
       font-size: 0.85rem;
       color: var(--text-body);
       line-height: 1.75;
+    }
+
+    .section-tools {
+      margin-bottom: 5.5rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tool-panel {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tool-category {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--sakura-pink);
+    }
+
+    .tool-desc {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
     .section-projects {
@@ -493,6 +540,33 @@
       margin-bottom: 1.25rem;
     }
 
+    .project-media-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-thumb-wrap {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      height: 110px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .project-thumb:hover {
+      transform: scale(1.05);
+    }
+
     .project-tags {
       display: flex;
       flex-wrap: wrap;
@@ -510,7 +584,8 @@
 
     .project-links {
       display: flex;
-      gap: 1.2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
       border-top: 1px solid var(--border-subtle);
       padding-top: 1rem;
     }
@@ -520,6 +595,11 @@
       font-weight: 600;
       text-decoration: none;
       color: var(--sakura-pink);
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      padding: 0;
       transition: color 0.2s;
     }
 
@@ -528,8 +608,8 @@
     }
 
     .section-gallery {
-	  margin-top: 5.5rem;
-      margin-bottom: 7.5rem;
+      margin-top: 5.5rem;
+      margin-bottom: 5.5rem;
     }
 
     .gallery-top-bar {
@@ -541,6 +621,11 @@
       gap: 1rem;
     }
 
+    .gallery-hint {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+
     .btn-latex {
       display: inline-flex;
       align-items: center;
@@ -549,9 +634,11 @@
       border: 1px solid var(--shrine-crimson);
       color: var(--sakura-pink);
       text-decoration: none;
-      font-size: 0.78rem;
-      padding: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 4px;
+      cursor: pointer;
       transition: all 0.2s;
     }
 
@@ -568,10 +655,11 @@
       scroll-snap-type: x mandatory;
       padding-bottom: 1rem;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
     }
 
     .gallery-swipe-track::-webkit-scrollbar {
-      height: 4px;
+      height: 5px;
     }
     .gallery-swipe-track::-webkit-scrollbar-thumb {
       background: var(--shrine-crimson);
@@ -586,22 +674,23 @@
       flex-direction: column;
     }
 
-	.gallery-img-box {
-		width: 100%;
-		height: 300px;
-		overflow: hidden;
-	}
+    .gallery-img-box {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
 
-	.gallery-img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center 30%;
-        cursor: pointer;
-        user-select: none;
-        -webkit-user-select: none;
-        transition: transform 0.2s ease;
-	}
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 0.2s ease;
+    }
 
     .gallery-item:hover .gallery-img {
       transform: scale(1.05);
@@ -631,6 +720,26 @@
       border-left: 2px solid var(--shrine-crimson);
     }
 
+    .section-resume {
+      margin-bottom: 5rem;
+    }
+
+    .resume-panel {
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
     .image-modal {
       position: fixed;
       inset: 0;
@@ -640,7 +749,7 @@
       z-index: 100000;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.12s ease, visibility 0.12s ease;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
     }
 
     .image-modal.active {
@@ -651,7 +760,7 @@
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background: #120811;
+      background: rgba(10, 6, 14, 0.92);
     }
 
     .modal-wrapper {
@@ -662,6 +771,35 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    .pdf-modal-wrapper {
+      width: 88vw;
+      max-width: 960px;
+      height: 85vh;
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--shrine-crimson);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pdf-modal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      background: #1a1625;
     }
 
     #modal-img {
@@ -697,12 +835,17 @@
     .modal-close:hover {
       color: var(--sakura-pink);
     }
-	
+
+    .pdf-close-btn {
+      position: static;
+      font-size: 1.5rem;
+    }
+    
     #toast-msg {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      z-index: 10000;
+      z-index: 100001;
       background: var(--bg-panel-solid);
       border: 1px solid var(--sakura-pink);
       color: var(--text-main);
@@ -759,6 +902,12 @@
       .philosophy-grid {
         grid-template-columns: 1fr;
       }
+      .philosophy-panel.centered-fifth {
+        max-width: 100%;
+      }
+      .gallery-item {
+        flex: 0 0 82vw;
+      }
     }
   </style>
 </head>
@@ -772,17 +921,17 @@
       
       <div class="gatekeeper-scroll-area" id="gatekeeperScroll">
         <p style="margin-bottom: 1rem;">
-			Google's services are becoming more untrustworthy. It is time I migrate to different environments and prepare to migrate sensitive data, such as (but not limited to) projects.
+          Google's services are becoming more untrustworthy. It is time I migrate to different environments and prepare to migrate sensitive data, such as (but not limited to) projects.
         </p>
         <p style="margin-bottom: 1rem;">
-            I did my best to code most of this with StackOverflow as my glossary for HTML. I also find GitHub more reliable for server hosting (I've made Minecraft servers with Gitea (local), GitHub (cloud), and my low-end old PC (CachyOS)), so I'd rather not use Google Sites if I have the proper utilities.
+          I did my best to code most of this with StackOverflow as my glossary for HTML. I also find GitHub more reliable for server hosting (I've made Minecraft servers with Gitea (local), GitHub (cloud), and my low-end old PC (CachyOS)), so I'd rather not use Google Sites if I have the proper utilities.
         </p>
-		<p style="margin-bottom: 1rem;">
-			Please understand the current predicament users may experience using Google services. More information is provided from this <a href="https://www.dexerto.com/entertainment/google-quietly-changes-privacy-policy-so-your-gmail-and-photos-could-be-used-in-targeted-ads-3421462/" target="_blank" rel="noopener noreferrer">Dexerto Article</a>.
-		</p>
-		<p>
-			This has been my reference for a while, it's also best to check it out! <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference</a>
-		</p>
+        <p style="margin-bottom: 1rem;">
+          Please understand the current predicament users may experience using Google services. More information is provided from this <a href="https://www.dexerto.com/entertainment/google-quietly-changes-privacy-policy-so-your-gmail-and-photos-could-be-used-in-targeted-ads-3421462/" target="_blank" rel="noopener noreferrer">Dexerto Article</a>.
+        </p>
+        <p>
+          This has been my reference for a while, it's also best to check it out! <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference</a>
+        </p>
       </div>
 
       <div class="gatekeeper-footer">
@@ -803,8 +952,10 @@
     <nav class="nav-links">
       <a href="#about" class="nav-link">Overview</a>
       <a href="#philosophy" class="nav-link">Philosophy</a>
+      <a href="#tools" class="nav-link">Tools</a>
       <a href="#projects" class="nav-link">Projects</a>
       <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#resume" class="nav-link">Resume</a>
     </nav>
 
     <div class="nav-actions">
@@ -824,7 +975,7 @@
           src="https://imglink.cc/cdn/NqCf6VRUYM.jpg"
           alt="Personal Portrait"
         />
-		<div class="portrait-gradient"></div>
+        <div class="portrait-gradient"></div>
         <div class="portrait-content">
           <div class="tag-pill">✦ Freshman | Construction Technology</div>
           <h1 class="hero-name">Harvey Kent I. Santos</h1>
@@ -835,25 +986,25 @@
       <article class="shrine-panel bento-bio">
         <div class="section-kicker">✦ Identity</div>
         <p class="bio-body">
-            1st year BINDTECH Construction Technology student focused on <strong>Mathematics</strong>, <strong>Music</strong>, and <strong>Digital Arts</strong>. Exploring the intersection between Mathematics, arts, and mapping low-end hardware from .aml analysis for system optimisation. Ex-contributor of KQM.
+          1st year BINDTECH Construction Technology student focused on <strong>Mathematics</strong>, <strong>Music</strong>, and <strong>Digital Arts</strong>. Exploring the intersection between Mathematics, arts, and mapping low-end hardware from .aml analysis for system optimisation. Ex-contributor of KQM.
         </p>
       </article>
 
       <article class="shrine-panel bento-socials">
         <div class="section-kicker">✦ Socials</div>
         <p class="bio-body">
-			Some links might be updated sooner or later.
-		</p>
+          Some links might be updated sooner or later.
+        </p>
         <div class="social-matrix">
-          <a href="https://github.com/harvey-owo" target="_blank" class="social-cell">
+          <a href="https://github.com/harvey-owo" target="_blank" rel="noopener noreferrer" class="social-cell">
             <span>GitHub</span>
             <span>↗</span>
           </a>
-          <a href="https://gitea.com/betwixtskies/" target="_blank" class="social-cell">
+          <a href="https://gitea.com/betwixtskies/" target="_blank" rel="noopener noreferrer" class="social-cell">
             <span>Gitea (Personal)</span>
             <span>↗</span>
           </a>
-          <a href="https://www.facebook.com/hkhkhkhk47/" target="_blank" class="social-cell">
+          <a href="https://www.facebook.com/hkhkhkhk47/" target="_blank" rel="noopener noreferrer" class="social-cell">
             <span>Facebook</span>
             <span>↗</span>
           </a>
@@ -875,7 +1026,7 @@
           <div>
             <div class="philosophy-title">01 | Purpose</div>
             <p class="philosophy-body">
-                "Persevere and revere, thou wilt unravel thine life's predestined belvedere. Endure and engineer, thou shalt command thine ambition's utmost frontier."
+              "Persevere and revere, thou wilt unravel thine life's predestined belvedere. Endure and engineer, thou shalt command thine ambition's utmost frontier."
             </p>
           </div>
         </div>
@@ -884,65 +1035,145 @@
           <div>
             <div class="philosophy-title">02 | Optimisation</div>
             <p class="philosophy-body">
-                MMXXVI is the year when hardware is expected to be fast and high-end. What about our brethren and sistren with inferior devices? What about those with no proper device, relying on mere primitives? Exclusivity is the end of novelty.
+              MMXXVI is the year when hardware is expected to be fast and high-end. What about our brethren and sistren with inferior devices? What about those with no proper device, relying on mere primitives? Exclusivity is the end of novelty.
             </p>
           </div>
         </div>
-		
+        
         <div class="shrine-panel philosophy-panel">
           <div>
             <div class="philosophy-title">03 | About oneself</div>
             <p class="philosophy-body">
-                Games are what I play. The names are "Genshin Impact", "Honkai: Star Rail", "Minecraft", and "Clash of Clans", specialised in theorycrafting and data structure, pushing the limits of what people consider deplorable, such as "barch" or off-meta teams/units like using the Guuji in aggravate compositions while clearing endgame content.
+              Games are what I play. The names are "Genshin Impact", "Honkai: Star Rail", "Minecraft", and "Clash of Clans", specialised in theorycrafting and data structure, pushing the limits of what people consider deplorable, such as "barch" or off-meta teams/units like using the Guuji in aggravate compositions while clearing endgame content.
             </p>
           </div>
         </div>
-		
+        
         <div class="shrine-panel philosophy-panel">
           <div>
             <div class="philosophy-title">04 | Goals</div>
             <p class="philosophy-body">
-                I aim not to be superior, but to grow and push boundaries, perhaps creating what's unseen. Anything that limits one heavily (such as Google Sites) will not hinder one's potential. What matters is passion.
+              I aim not to be superior, but to grow and push boundaries, perhaps creating what's unseen. Anything that limits one heavily (such as Google Sites) will not hinder one's potential. What matters is passion.
+            </p>
+          </div>
+        </div>
+
+        <div class="shrine-panel philosophy-panel centered-fifth">
+          <div>
+            <div class="philosophy-title">05 | Craft</div>
+            <p class="philosophy-body">
+              Every line of code, brushstroke, and mathematical proof shares the same discipline: patience, curiosity, and refusal to settle for "good enough" when better is within reach. From L. Wittgenstein's Philosophical investigations; ""What is internal is hidden from us."—The future is hidden from us. But does the astronomer think like this when he calculates an eclipse of the sun?"
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
-		<div class="section-kicker">✦ Projects</div>
+    <section class="section-tools" id="tools">
+      <div class="section-kicker">✦ Stack &amp; Utilities</div>
+      <h2 class="section-heading">Tools</h2>
+
+      <div class="tools-grid">
+        <article class="shrine-panel tool-panel">
+          <div class="tool-category">01 | Languages &amp; Scripting</div>
+          <p class="tool-desc">
+            Core languages used for CLI tooling, native abstraction experiments, automation, and academic typesetting.
+          </p>
+          <div class="tool-tags">
+            <span class="code-tag">JavaScript</span>
+            <span class="code-tag">C</span>
+            <span class="code-tag">Bash</span>
+            <span class="code-tag">Batch</span>
+            <span class="code-tag">HTML | CSS | JS</span>
+            <span class="code-tag">LaTeX | XeLaTeX</span>
+          </div>
+        </article>
+
+        <article class="shrine-panel tool-panel">
+          <div class="tool-category">02 | Environments &amp; Systems</div>
+          <p class="tool-desc">
+            Self-hosted infrastructure, lightweight Linux environments, and custom audio/terminal setups.
+          </p>
+          <div class="tool-tags">
+            <span class="code-tag">CachyOS (Linux)</span>
+            <span class="code-tag">Termux</span>
+            <span class="code-tag">foobar2000 (CUI + SMP)</span>
+            <span class="code-tag">Git | GitHub | Gitea</span>
+            <span class="code-tag">Gitea (Local)</span>
+            <span class="code-tag">64-bit Windows | 32-bit Windows</span>
+          </div>
+        </article>
+
+        <article class="shrine-panel tool-panel">
+          <div class="tool-category">03 | Creative &amp; Analysis</div>
+          <p class="tool-desc">
+            Utilities for digital illustration, low-end hardware .aml mapping, and theorycrafting sheets.
+          </p>
+          <div class="tool-tags">
+            <span class="code-tag">ibisPaintX</span>
+            <span class="code-tag">.aml Analysis</span>
+            <span class="code-tag">Theorycrafting</span>
+            <span class="code-tag">MDN | StackOverflow</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-projects" id="projects">
+      <div class="section-kicker">✦ Projects</div>
+      <h2 class="section-heading">Selected Works</h2>
       <div class="projects-grid">
-	  
+      
         <article id="project-guuji" class="shrine-panel project-card">
           <div>
-            <div class="project-code">PRJ_01 | YEMK</div>
+            <div class="project-code">PRJ_01 | YEMK (Personal)</div>
             <h3 class="project-title">Project Guuji</h3>
             <p class="project-desc">
-                A foobar2000 CLI skin with a working Linux Environment Emulator, themed after Genshin Impact's <strong>Yae Miko</strong>. Currently in active development.
+              A foobar2000 CLI skin with a working Linux Environment Emulator, themed after Genshin Impact's <strong>Yae Miko</strong>. Currently in active development. Click either preview image below.
             </p>
+
+            <div class="project-media-pair">
+              <div class="project-thumb-wrap">
+                <img
+                  class="project-thumb previewable-img"
+                  src="https://imglink.cc/cdn/CylvMsPsY_.png"
+                  alt="Project Guuji Preview 1"
+                />
+              </div>
+              <div class="project-thumb-wrap">
+                <img
+                  class="project-thumb previewable-img"
+                  src="https://github.com/harvey-owo/hvypublic-asset/blob/main/image.png?raw=true"
+                  alt="Project Guuji Preview 2"
+                />
+              </div>
+            </div>
+
             <div class="project-tags">
               <span class="code-tag">JavaScript</span>
               <span class="code-tag">foobar2000</span>
               <span class="code-tag">CUI + SMP</span>
-			  <span class="code-tag">Bash Scripting</span>
-			  <span class="code-tag">Termux</span>
-			  <span class="code-tag">UNIX</span>
-			  <span class="code-tag">Music</span>
-			  <span class="code-tag">Batch Scripting</span>
-			  <span class="code-tag">Linux Emulator</span>
+              <span class="code-tag">Bash Scripting</span>
+              <span class="code-tag">Termux</span>
+              <span class="code-tag">UNIX</span>
+              <span class="code-tag">Music</span>
+              <span class="code-tag">Batch Scripting</span>
+              <span class="code-tag">Linux Emulator</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="#projects" class="proj-link">Hobby work: no Gitea release yet</a>
+            <button type="button" class="proj-link coming-soon-trigger">
+              See Project Guuji →
+            </button>
           </div>
         </article>
 
         <article class="shrine-panel project-card">
           <div>
-            <div class="project-code">PRJ_02 | Mathematical Framework</div>
+            <div class="project-code">PRJ_02 | Mathematical Framework (Academic)</div>
             <h3 class="project-title">Generalised Mathematical Representation for Linear Chemical Balancing</h3>
             <p class="project-desc">
-                A non-rigorous attempt to unify multiple existing frameworks for Chemical Balancing. <strong>Deprecated since 12th grade</strong>.
+              A non-rigorous attempt to unify multiple existing frameworks for Chemical Balancing. <strong>Deprecated since 12th grade</strong>.
             </p>
             <div class="project-tags">
               <span class="code-tag">LaTeX</span>
@@ -951,28 +1182,53 @@
             </div>
           </div>
           <div class="project-links">
-            <a href="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/main2.tex" class="proj-link" download="main2.tex">See raw .tex file</a>
+            <button
+              type="button"
+              class="btn-latex pdf-viewer-trigger"
+              data-pdf="https://github.com/harvey-owo/shescoolaf/releases/download/PDF/SAMPLE.Generalised.Mathematical.Representation.for.Linear.Chemical.Balancing.by.Harvey.Kent.I.Santos.pdf"
+              data-title="Generalised Mathematical Representation for Linear Chemical Balancing"
+            >
+              <span>👁</span> View LaTeX PDF Sample
+            </button>
+            <a
+              href="https://github.com/harvey-owo/shescoolaf/releases/download/PDF/SAMPLE.Generalised.Mathematical.Representation.for.Linear.Chemical.Balancing.by.Harvey.Kent.I.Santos.pdf"
+              download="research_paper.pdf"
+              class="proj-link"
+              style="align-self: center;"
+            >
+              Download PDF ↓
+            </a>
+            <a
+              href="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/main2.tex"
+              class="proj-link"
+              download="main2.tex"
+              style="align-self: center;"
+            >
+              Raw .tex ↓
+            </a>
           </div>
         </article>
 
         <article class="shrine-panel project-card">
           <div>
-            <div class="project-code">PRJ_03 | Computer Research </div>
+            <div class="project-code">PRJ_03 | Computer Research (Personal)</div>
             <h3 class="project-title">Native 32-bit abstraction layers solo-research</h3>
             <p class="project-desc">
-                Even when a client is limited by its engine, one can always try invoking native libraries. Active personal research field for Project Guuji's terminal to work. Often the fallback for some apps.
+              Even when a client is limited by its engine, one can always try invoking native libraries. Active personal research field for Project Guuji's terminal to work. Often the fallback for some apps.
             </p>
             <div class="project-tags">
               <span class="code-tag">32-bit Windows</span>
               <span class="code-tag">Research</span>
-			  <span class="code-tag">foobar2000</span>
-			  <span class="code-tag">Batch Scripting</span>
-			  <span class="code-tag">Forked Project</span>
-		      <span class="code-tag">C</span>
+              <span class="code-tag">foobar2000</span>
+              <span class="code-tag">Batch Scripting</span>
+              <span class="code-tag">Forked Project</span>
+              <span class="code-tag">C</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="#project-guuji" class="proj-link">Hobby work: see Project Guuji</a>
+            <button type="button" class="proj-link coming-soon-trigger">
+              See Project Guuji →
+            </button>
           </div>
         </article>
       </div>
@@ -982,77 +1238,50 @@
       <div class="gallery-top-bar">
         <div>
           <div class="section-kicker">✦ Gallery</div>
-          <h2 class="section-heading" style="margin-bottom: 0;">Documents</h2>
+          <h2 class="section-heading" style="margin-bottom: 0;">Documents &amp; Artwork</h2>
         </div>
-        <a 
-          href="https://github.com/harvey-owo/shescoolaf/releases/download/PDF/SAMPLE.Generalised.Mathematical.Representation.for.Linear.Chemical.Balancing.by.Harvey.Kent.I.Santos.pdf" 
-          download="research_paper.tex" 
-          class="btn-latex"
-          title="Download Compiled PDF"
-        >
-          <span>📄</span> Download LaTeX PDF Sample
-        </a>
+        <span class="gallery-hint">Scroll over cards • Click image to preview</span>
       </div>
 
-      <div class="gallery-swipe-track">
-
-		<div class="shrine-panel gallery-item">
-			<div class="gallery-img-box">
-				<img class="gallery-img" src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/88865ff9-7da3-45b3-9bdd-e3d77c650888.jpg" alt="Gallery Image">
-			</div>
-			<div class="gallery-caption-box">
-				<div class="gallery-item-title">Yae Miko</div>
-				<p class="gallery-item-desc">An old artwork as a sample, done with ibisPaintX (Mobile, touchscreen)</p>
-			</div>
-		</div>
+      <div class="gallery-swipe-track" id="galleryTrack">
 
         <div class="shrine-panel gallery-item">
           <div class="gallery-img-box">
-            <img class="gallery-img" src="https://imglink.cc/cdn/CylvMsPsY_.png" alt="Pre-alpha preview" />
+            <img class="gallery-img previewable-img" src="https://raw.githubusercontent.com/harvey-owo/hvypublic-asset/refs/heads/main/88865ff9-7da3-45b3-9bdd-e3d77c650888.jpg" alt="Yae Miko Artwork">
           </div>
           <div class="gallery-caption-box">
-            <div class="gallery-item-title">Project Guuji pre-alpha preview</div>
-            <p class="gallery-item-desc">Current build: 10262026p3. Double-click image to preview.</p>
-          </div>
-        </div>
-		
-        <div class="shrine-panel gallery-item">
-          <div class="gallery-img-box">
-            <img class="gallery-img" src="https://github.com/harvey-owo/hvypublic-asset/blob/main/image.png?raw=true" alt="Pre-alpha preview" />
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-item-title">Project Guuji pre-alpha preview</div>
-            <p class="gallery-item-desc">Current build: 10262026p3. Double-click image to preview.</p>
+            <div class="gallery-item-title">Yae Miko</div>
+            <p class="gallery-item-desc">An old artwork as a sample, done with ibisPaintX (Mobile, touchscreen). Click image to preview.</p>
           </div>
         </div>
 
         <div class="shrine-panel gallery-item">
           <div class="gallery-img-box">
-            <img class="gallery-img" src="https://imglink.cc/cdn/beFAIVtiTh.png" alt="LaTeX PDF Preview" />
+            <img class="gallery-img previewable-img" src="https://imglink.cc/cdn/CylvMsPsY_.png" alt="Project Guuji pre-alpha preview 1" />
+          </div>
+          <div class="gallery-caption-box">
+            <div class="gallery-item-title">Project Guuji pre-alpha preview</div>
+            <p class="gallery-item-desc">Current build: 10262026p3. Click image to preview.</p>
+          </div>
+        </div>
+        
+        <div class="shrine-panel gallery-item">
+          <div class="gallery-img-box">
+            <img class="gallery-img previewable-img" src="https://github.com/harvey-owo/hvypublic-asset/blob/main/image.png?raw=true" alt="Project Guuji pre-alpha preview 2" />
+          </div>
+          <div class="gallery-caption-box">
+            <div class="gallery-item-title">Project Guuji pre-alpha preview</div>
+            <p class="gallery-item-desc">Current build: 10262026p3. Click image to preview.</p>
+          </div>
+        </div>
+
+        <div class="shrine-panel gallery-item">
+          <div class="gallery-img-box">
+            <img class="gallery-img previewable-img" src="https://imglink.cc/cdn/beFAIVtiTh.png" alt="LaTeX PDF Preview" />
           </div>
           <div class="gallery-caption-box">
             <div class="gallery-item-title">Generalised Mathematical Representation for Linear Chemical Balancing</div>
-            <p class="gallery-item-desc">Preview of the first page rendered using XeLaTeX.</p>
-          </div>
-        </div>
-		
-        <div class="shrine-panel gallery-item">
-          <div class="gallery-img-box">
-            <img class="gallery-img" src="https://github.com/harvey-owo/hvypublic-asset/blob/main/Screenshot%202026-10-25%20213132.png?raw=true" alt="Certificates" />
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-item-title">Available Certificates</div>
-            <p class="gallery-item-desc">Double-click image to preview.</p>
-          </div>
-        </div>
-		
-        <div class="shrine-panel gallery-item">
-          <div class="gallery-img-box">
-            <img class="gallery-img" src="https://github.com/harvey-owo/hvypublic-asset/blob/main/Screenshot%202026-10-25%20213216.png?raw=true" alt="Certificates" />
-          </div>
-          <div class="gallery-caption-box">
-            <div class="gallery-item-title">Available Certificates</div>
-            <p class="gallery-item-desc">Double-click image to preview.</p>
+            <p class="gallery-item-desc">Preview of the first page rendered using XeLaTeX. Click image to preview.</p>
           </div>
         </div>
 
@@ -1060,13 +1289,45 @@
 
       <div class="shrine-panel gallery-annotation">
         <p style="font-size: 0.82rem; color: var(--text-body); line-height: 1.7;">
-            While these are my most relevant media and achievements, I secured myself as a <strong>Top-Ranked Illustrator</strong> in some Monthly Community Creative Challenges. Another is through teamwork to secure <strong>2nd place winning position in T.I.P.Q.C. 18th OlymPHYSICS</strong>.
+          While these are my most relevant media and achievements, I secured myself as a <strong>Top-Ranked Illustrator</strong> in some Monthly Community Creative Challenges. Another is through teamwork to secure <strong>2nd place winning position in T.I.P.Q.C. 18th OlymPHYSICS</strong>.
         </p>
       </div>
     </section>
 
+    <section class="section-resume" id="resume">
+      <div class="section-kicker">✦ Curriculum Vitae</div>
+      <h2 class="section-heading">Resume</h2>
+
+      <div class="shrine-panel resume-panel">
+        <div style="max-width: 560px;">
+          <div class="philosophy-title" style="margin-bottom: 0.4rem;">Download or Request Resume</div>
+          <p class="philosophy-body">
+            Grab a copy of my resume directly from GitHub, or send me an email if you need an updated version or additional details.
+          </p>
+        </div>
+
+        <div class="resume-actions">
+          <a
+            href="https://github.com/harvey-owo/hvypublic-asset/raw/main/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download="Santos_Harvey_Kent_Resume.pdf"
+            class="btn-latex"
+          >
+            <span>📄</span> Download Resume (PDF) ↓
+          </a>
+          <a
+            href="mailto:h.k.santos.162008@gmail.com?subject=Resume%20Inquiry&body=Hi%20Harvey%2C%0A%0AI%20would%20like%20to%20get%20in%20touch%20regarding%20your%20resume."
+            class="social-cell"
+          >
+            <span>✉ Email Directly</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <p>© 2026 Harvey Kent I. Santos • JetBrains Mono</p>
+      <p>© 2026 Harvey Kent I. Santos • System Monospace</p>
     </footer>
 
   </main>
@@ -1080,44 +1341,57 @@
     </div>
   </div>
 
-  <div id="toast-msg">🌸 Email copied to clipboard!</div>
+  <div id="pdf-modal" class="image-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="pdf-backdrop"></div>
+    <div class="modal-wrapper pdf-modal-wrapper">
+      <div class="pdf-modal-bar">
+        <span id="pdf-modal-title" style="font-size: 0.85rem; font-weight: 700; color: var(--sakura-pink);">PDF Preview</span>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <a id="pdf-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-latex">Open in New Tab ↗</a>
+          <button class="modal-close pdf-close-btn" id="pdf-close-btn" aria-label="Close PDF preview">&times;</button>
+        </div>
+      </div>
+      <iframe id="pdf-frame" class="pdf-frame" src="" title="PDF Sample Viewer"></iframe>
+    </div>
+  </div>
+
+  <div id="toast-msg">🌸 Notice</div>
 
   <script>
-	const curtain = document.getElementById('gatekeeper-curtain');
-	const scrollBox = document.getElementById('gatekeeperScroll');
-	const enterBtn = document.getElementById('enterSiteBtn');
-	const scrollNotice = document.getElementById('scrollNotice');
+    const curtain = document.getElementById('gatekeeper-curtain');
+    const scrollBox = document.getElementById('gatekeeperScroll');
+    const enterBtn = document.getElementById('enterSiteBtn');
+    const scrollNotice = document.getElementById('scrollNotice');
 
-	function checkScrollNeeded() {
-	  if (scrollBox.scrollHeight <= scrollBox.clientHeight) {
-		makeReady();
-	  }
-	}
+    function checkScrollNeeded() {
+      if (scrollBox.scrollHeight <= scrollBox.clientHeight) {
+        makeReady();
+      }
+    }
 
-	function makeReady() {
-	  enterBtn.classList.add('ready');
-	  scrollNotice.textContent = '✓ Ready to enter';
-	  scrollNotice.style.color = 'var(--sakura-pink)';
-	}
+    function makeReady() {
+      enterBtn.classList.add('ready');
+      scrollNotice.textContent = '✓ Ready to enter';
+      scrollNotice.style.color = 'var(--sakura-pink)';
+    }
 
-	checkScrollNeeded();
-	window.addEventListener('load', checkScrollNeeded);
+    checkScrollNeeded();
+    window.addEventListener('load', checkScrollNeeded);
 
-	scrollBox.addEventListener('scroll', () => {
-	  const atBottom = scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 20;
-	  if (atBottom) {
-		makeReady();
-	  }
-	});
+    scrollBox.addEventListener('scroll', () => {
+      const atBottom = scrollBox.scrollTop + scrollBox.clientHeight >= scrollBox.scrollHeight - 20;
+      if (atBottom) {
+        makeReady();
+      }
+    });
 
-	enterBtn.addEventListener('click', () => {
-	  if (enterBtn.classList.contains('ready')) {
-		curtain.classList.add('hidden');
-	  }
-	});
+    enterBtn.addEventListener('click', () => {
+      if (enterBtn.classList.contains('ready')) {
+        curtain.classList.add('hidden');
+      }
+    });
 
     const themeBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeIcon');
     const root = document.documentElement;
 
     themeBtn.addEventListener('click', () => {
@@ -1129,33 +1403,83 @@
         : '<span>☾</span> Dark';
     });
 
-    const emailTriggers = document.querySelectorAll('.email-copy-trigger');
     const toast = document.getElementById('toast-msg');
     let toastTimer;
 
+    function showToast(message, duration = 2600) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, duration);
+    }
+
+    const emailTriggers = document.querySelectorAll('.email-copy-trigger');
     emailTriggers.forEach(el => {
       el.addEventListener('click', () => {
         const email = el.getAttribute('data-email') || 'your.email@university.edu';
         navigator.clipboard.writeText(email).then(() => {
-          toast.textContent = `🌸 Copied: ${email}`;
-          toast.classList.add('show');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toast.classList.remove('show');
-          }, 2600);
+          showToast(`🌸 Copied: ${email}`);
         });
       });
+    });
+
+    const comingSoonTriggers = document.querySelectorAll('.coming-soon-trigger');
+    comingSoonTriggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('🌸 Project Guuji: Coming Soon!', 2400);
+      });
+    });
+
+    const galleryTrack = document.getElementById('galleryTrack');
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let draggedDistance = 0;
+
+    galleryTrack.addEventListener('wheel', (e) => {
+      if (galleryTrack.scrollWidth > galleryTrack.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        galleryTrack.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    galleryTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      isPointerDown = true;
+      draggedDistance = 0;
+      startX = e.clientX;
+      startScrollLeft = galleryTrack.scrollLeft;
+      galleryTrack.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      draggedDistance = Math.abs(dx);
+      galleryTrack.scrollLeft = startScrollLeft - dx;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      galleryTrack.classList.remove('is-dragging');
     });
 
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const modalCaption = document.getElementById('modal-caption');
-    const closeBtn = document.querySelector('.modal-close');
-    const backdrop = document.querySelector('.modal-backdrop');
-    const galleryImages = document.querySelectorAll('.gallery-img');
+    const closeBtn = modal.querySelector('.modal-close');
+    const backdrop = modal.querySelector('.modal-backdrop');
+    const previewableImages = document.querySelectorAll('.previewable-img');
 
-    galleryImages.forEach((img) => {
-      img.addEventListener('dblclick', () => {
+    previewableImages.forEach((img) => {
+      img.addEventListener('click', () => {
+        if (draggedDistance > 6) {
+          draggedDistance = 0;
+          return;
+        }
         modalImg.src = img.src;
         modalImg.alt = img.alt;
         const cardTitle = img.closest('.gallery-item')?.querySelector('.gallery-item-title');
@@ -1175,9 +1499,41 @@
     closeBtn.addEventListener('click', closeModal);
     backdrop.addEventListener('click', closeModal);
 
+    const pdfModal = document.getElementById('pdf-modal');
+    const pdfFrame = document.getElementById('pdf-frame');
+    const pdfTitle = document.getElementById('pdf-modal-title');
+    const pdfExternalLink = document.getElementById('pdf-external-link');
+    const pdfCloseBtn = document.getElementById('pdf-close-btn');
+    const pdfBackdrop = document.getElementById('pdf-backdrop');
+    const pdfTriggers = document.querySelectorAll('.pdf-viewer-trigger');
+
+    pdfTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const pdfUrl = trigger.getAttribute('data-pdf');
+        const title = trigger.getAttribute('data-title') || 'PDF Preview';
+        pdfTitle.textContent = title;
+        pdfExternalLink.href = pdfUrl;
+        pdfFrame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfUrl)}`;
+        pdfModal.classList.add('active');
+        pdfModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closePdfModal() {
+      pdfModal.classList.remove('active');
+      pdfModal.setAttribute('aria-hidden', 'true');
+      pdfFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    pdfCloseBtn.addEventListener('click', closePdfModal);
+    pdfBackdrop.addEventListener('click', closePdfModal);
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('active')) closeModal();
+        if (pdfModal.classList.contains('active')) closePdfModal();
       }
     });
 
